@@ -77,6 +77,7 @@ textbox-prompt-colon {
     enabled:                     true;
     expand:                      false;
     str:                         "";
+    font:                        "Symbols Nerd Font 10";
     padding:                     12px 16px;
     border-radius:               10px;
     background-color:            @urgent;
@@ -148,7 +149,10 @@ element {
     enabled:                     true;
     spacing:                     0px;
     margin:                      0px;
-    padding:                     40px 10px;
+    /* Symbols Nerd Font draws its icons low in a shorter line box: the
+       extra 16px underneath keeps the old 139px button height and centres
+       the icon vertically (measured 50px above, 51px below). */
+    padding:                     40px 10px 56px;
     border:                      0px solid;
     border-radius:               10px;
     border-color:                @selected;
@@ -157,7 +161,11 @@ element {
     cursor:                      pointer;
 }
 element-text {
-    font:                        "feather bold 32";
+    /* Was "feather bold 32". feather isn't installed, so the icons fell back
+       to Iosevka Nerd Font, whose icons are drawn ~2x wider than their
+       advance width: rofi centred the narrow box and the icon spilled 7-12px
+       to the right. Symbols Nerd Font's advances match the drawn icon. */
+    font:                        "Symbols Nerd Font 32";
     background-color:            transparent;
     text-color:                  inherit;
     cursor:                      inherit;
