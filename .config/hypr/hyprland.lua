@@ -421,6 +421,9 @@ hl.bind("SUPER + E", hl.dsp.exec_cmd(appFinder))
 
 ---- Session ----
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
+-- Sleep. hypridle's before_sleep_cmd locks the screen first, same as the
+-- bed button in the waybar power menu.
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("playerctl -a pause; systemctl suspend"))
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 
 -- Recall the most recent dismissed notification. dunst has no notification
