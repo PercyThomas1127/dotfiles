@@ -12,14 +12,17 @@ host=`hostname`
 shutdown=''
 reboot=''
 lock=''
-suspend=' '
-logout=' '
-yes=' '
+# Glyphs render in Iosevka Nerd Font (the theme's "feather" font is not
+# installed):  = bed (sleep),  = sign-out arrow.
+suspend=''
+logout=''
+yes=''
 no=''
 
 # Rofi CMD
 rofi_cmd() {
 	rofi -dmenu \
+		-me-select-entry '' -me-accept-entry MousePrimary \
 		-p "Uptime: $uptime" \
 		-mesg "Uptime: $uptime" \
 		-theme ${dir}/${theme}.rasi
@@ -33,6 +36,7 @@ confirm_cmd() {
 		-theme-str 'element-text {horizontal-align: 0.5;}' \
 		-theme-str 'textbox {horizontal-align: 0.5;}' \
 		-dmenu \
+		-me-select-entry '' -me-accept-entry MousePrimary \
 		-p 'Confirmation' \
 		-mesg 'Are you Sure?' \
 		-theme ${dir}/${theme}.rasi
@@ -57,8 +61,7 @@ run_cmd() {
 		elif [[ $1 == '--reboot' ]]; then
 			systemctl reboot
 		elif [[ $1 == '--suspend' ]]; then
-			mpc -q pause
-			amixer set Master mute
+			playerctl -a pause 2>/dev/null
 			systemctl suspend
 		elif [[ $1 == '--logout' ]]; then
             if [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
@@ -69,8 +72,10 @@ run_cmd() {
                 i3-msg exit
             elif [[ "$DESKTOP_SESSION" == 'plasma' ]]; then
                 qdbus org.kde.ksmserver /KSMServer logout 0 0 0
+            elif [[ "$DESKTOP_SESSION" == 'hyprland-uwsm' ]]; then
+                uwsm stop
             elif [[ "$DESKTOP_SESSION" == 'hyprland' ]]; then
-                hyprctl dispatch exit 1
+                hyprctl eval 'hl.dispatch(hl.dsp.exit())'
             fi
         fi
 	else

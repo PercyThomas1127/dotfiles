@@ -375,7 +375,9 @@ window#waybar.hidden {
   color: #6e3a83;
   margin-right: 12px;
   border-radius: 8px;
-  padding: 0 6px 0 6.8px;
+  /* Asymmetric on purpose: the " ⏻ " glyph draws 2px right of its advance
+     box, so 6/6.8 left it off-centre (measured 17px left gap, 13px right). */
+  padding: 0 8px 0 4.8px;
   margin-top: 7px;
   margin-bottom: 7px;
 }
